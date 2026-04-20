@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finca Allende — Donde la tierra se eleva, el vino trasciende</title>
+  <meta name="description" content="Finca Allende. A 80 metros sobre La Rioja Alta, un terroir irrepetible da vida a vinos que reflejan la identidad más profunda de una tierra.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            noir: '#1A1410',
+            warmblack: '#2A2218',
+            ivory: '#F5F0E8',
+            gold: '#C4A265',
+            'gold-light': '#D4B275',
+            winedeep: '#6B1D1D',
+            sage: '#8B8B6F',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #1A1410;
+      color: #F5F0E8;
+      overflow-x: hidden;
+    }
+
+    /* Scroll progress bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: #C4A265;
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* Preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #1A1410;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 24px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    #preloader img {
+      height: 48px;
+      opacity: 0;
+      animation: fadeInPreloader 0.8s 0.3s forwards;
+    }
+    #preloader .loader-line {
+      width: 60px;
+      height: 1px;
+      background: rgba(196,162,101,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    #preloader .loader-line::after {
+      content: '';
+      position: absolute;
+      left: -60px;
+      width: 60px;
+      height: 1px;
+      background: #C4A265;
+      animation: loaderSlide 1.2s ease-in-out infinite;
+    }
+
+    @keyframes fadeInPreloader {
+      to { opacity: 1; }
+    }
+    @keyframes loaderSlide {
+      0% { left: -60px; }
+      50% { left: 60px; }
+      100% { left: 60px; }
+    }
+
+    /* Scroll animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal-scale.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Stagger children */
+    .stagger-children .reveal:nth-child(1) { transition-delay: 0ms; }
+    .stagger-children .reveal:nth-child(2) { transition-delay: 150ms; }
+    .stagger-children .reveal:nth-child(3) { transition-delay: 300ms; }
+    .stagger-children .reveal:nth-child(4) { transition-delay: 450ms; }
+    .stagger-children .reveal:nth-child(5) { transition-delay: 600ms; }
+
+    /* CTA system */
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #C4A265;
+      color: #1A1410;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 16px 32px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+      text-decoration: none;
+    }
+    .cta-primary:hover {
+      background: #D4B275;
+      transform: scale(1.02);
+    }
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: #C4A265;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 16px 32px;
+      border: 1px solid #C4A265;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .cta-secondary:hover {
+      background: #C4A265;
+      color: #1A1410;
+    }
+    .cta-text {
+      color: #C4A265;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.3s;
+    }
+    .cta-text:hover {
+      gap: 12px;
+    }
+
+    /* Hero parallax */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 30%;
+      will-change: transform;
+    }
+
+    /* Wine card hover */
+    .wine-card {
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+    }
+    .wine-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    /* Experience card */
+    .experience-card {
+      transition: transform 0.5s ease, border-color 0.3s ease;
+    }
+    .experience-card:hover {
+      transform: translateY(-4px);
+      border-color: #C4A265;
+    }
+
+    /* FAQ accordion */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+    }
+    .faq-answer.open {
+      max-height: 300px;
+    }
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Sticky mobile CTA */
+    #sticky-cta {
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #sticky-cta.show {
+      transform: translateY(0);
+    }
+
+    /* Horizontal scroll for wines mobile */
+    .wine-scroll {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .wine-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Quote marks */
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 120px;
+      line-height: 1;
+      color: rgba(196,162,101,0.2);
+      position: absolute;
+      top: -20px;
+      left: -10px;
+      user-select: none;
+    }
+
+    /* Image reveal */
+    .img-reveal {
+      overflow: hidden;
+    }
+    .img-reveal img {
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .img-reveal:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Gold line accent */
+    .gold-line {
+      width: 40px;
+      height: 1px;
+      background: #C4A265;
+    }
+
+    /* Score badge */
+    .score-badge {
+      width: 56px;
+      height: 56px;
+      border: 1px solid rgba(196,162,101,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Smooth section transitions */
+    section {
+      position: relative;
+    }
+
+    /* Selection color */
+    ::selection {
+      background: rgba(196,162,101,0.3);
+      color: #F5F0E8;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2A2218;
+      border: 1px solid rgba(196,162,101,0.3);
+      color: #F5F0E8;
+      padding: 16px 32px;
+      font-size: 14px;
+      opacity: 0;
+      transition: all 0.4s ease;
+      z-index: 8000;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <img src="http://www.finca-allende.com/img/logotipo-allende.png" alt="Finca Allende">
+    <div class="loader-line"></div>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress" style="width: 0%;"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 h-20 md:h-24 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="relative z-50">
+        <img src="http://www.finca-allende.com/img/logotipo-allende.png" alt="Finca Allende" class="h-10 md:h-12 transition-all duration-500" id="nav-logo">
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden lg:flex items-center gap-10">
+        <a href="#filosofia" class="text-ivory/70 hover:text-gold transition-colors duration-300 font-sans text-[13px] tracking-[0.1em] uppercase">Filosofía</a>
+        <a href="#historia" class="text-ivory/70 hover:text-gold transition-colors duration-300 font-sans text-[13px] tracking-[0.1em] uppercase">Historia</a>
+        <a href="#vinos" class="text-ivory/70 hover:text-gold transition-colors duration-300 font-sans text-[13px] tracking-[0.1em] uppercase">Vinos</a>
+        <a href="#terroir" class="text-ivory/70 hover:text-gold transition-colors duration-300 font-sans text-[13px] tracking-[0.1em] uppercase">Terroir</a>
+        <a href="#visitas" class="text-ivory/70 hover:text-gold transition-colors duration-300 font-sans text-[13px] tracking-[0.1em] uppercase">Visitas</a>
+        <a href="#prensa" class="text-ivory/70 hover:text-gold transition-colors duration-300 font-sans text-[13px] tracking-[0.1em] uppercase">Prensa</a>
+        <a href="#contacto" class="cta-primary text-[12px] py-3 px-6">Contactar</a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button id="menu-toggle" class="lg:hidden relative z-50 w-10 h-10 flex flex-col items-center justify-center gap-1.5" aria-label="Menú">
+        <span class="block w-6 h-px bg-ivory transition-all duration-300" id="bar1"></span>
+        <span class="block w-6 h-px bg-ivory transition-all duration-300" id="bar2"></span>
+        <span class="block w-4 h-px bg-ivory transition-all duration-300 ml-auto" id="bar3"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 bg-noir flex flex-col items-center justify-center gap-8">
+    <a href="#filosofia" class="mobile-link font-serif text-3xl text-ivory/80 hover:text-gold transition-colors">Filosofía</a>
+    <a href="#historia" class="mobile-link font-serif text-3xl text-ivory/80 hover:text-gold transition-colors">Historia</a>
+    <a href="#vinos" class="mobile-link font-serif text-3xl text-ivory/80 hover:text-gold transition-colors">Vinos</a>
+    <a href="#terroir" class="mobile-link font-serif text-3xl text-ivory/80 hover:text-gold transition-colors">Terroir</a>
+    <a href="#visitas" class="mobile-link font-serif text-3xl text-ivory/80 hover:text-gold transition-colors">Visitas</a>
+    <a href="#prensa" class="mobile-link font-serif text-3xl text-ivory/80 hover:text-gold transition-colors">Prensa</a>
+    <div class="gold-line mt-4"></div>
+    <a href="#contacto" class="cta-primary mt-2">Contactar</a>
+  </div>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-end overflow-hidden">
+    <div class="hero-bg" id="hero-bg" style="background-image: url('http://www.finca-allende.com/img/contenidos/web/20141010_060007.jpg');"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-noir via-noir/40 to-noir/20"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-noir/60 to-transparent"></div>
+
+    <div class="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10 pb-20 md:pb-32 pt-40 w-full">
+      <!-- Pre-header -->
+      <div class="reveal mb-6">
+        <span class="font-sans text-[11px] tracking-[0.2em] uppercase text-gold/70">Finca Allende · Briones · Rioja Alta</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="reveal font-serif font-light text-[36px] sm:text-[48px] md:text-[60px] lg:text-[72px] leading-[1.05] text-ivory max-w-4xl" style="transition-delay: 150ms;">
+        Donde la tierra se eleva, el vino trasciende.
+      </h1>
+
+      <!-- Sub-headline -->
+      <p class="reveal font-serif italic text-[18px] md:text-[22px] text-ivory/60 max-w-2xl mt-6 leading-relaxed" style="transition-delay: 300ms;">
+        A 80 metros sobre La Rioja Alta, un terroir irrepetible da vida a vinos que reflejan la identidad más profunda de una tierra.
+      </p>
+
+      <!-- CTAs -->
+      <div class="reveal flex flex-wrap gap-4 mt-10" style="transition-delay: 450ms;">
+        <a href="#vinos" class="cta-primary">
+          Descubrir los vinos
+          <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+        </a>
+        <a href="#visitas" class="cta-secondary">
+          Reservar una visita
+        </a>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="reveal hidden md:flex items-center gap-3 mt-16 text-ivory/30" style="transition-delay: 600ms;">
+        <div class="w-px h-12 bg-ivory/20 relative overflow-hidden">
+          <div class="w-full h-4 bg-gold/60 absolute top-0 animate-[scrollDown_2s_ease-in-out_infinite]"></div>
+        </div>
+        <span class="font-sans text-[11px] tracking-[0.15em] uppercase">Explorar</span>
+      </div>
+    </div>
+
+    <style>
+      @keyframes scrollDown {
+        0% { top: -16px; }
+        100% { top: 48px; }
+      }
+    </style>
+  </section>
+
+  <!-- ==================== FILOSOFÍA ==================== -->
+  <section id="filosofia" class="bg-warmblack py-24 md:py-36">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <!-- Quote -->
+      <div class="reveal max-w-3xl mb-20 md:mb-28">
+        <div class="relative">
+          <span class="quote-mark">"</span>
+          <blockquote class="font-serif italic text-[24px] md:text-[32px] lg:text-[36px] leading-snug text-ivory/90 pl-4 md:pl-8">
+            El vino es lo que mejor refleja la identidad y singularidad de una tierra.
+          </blockquote>
+        </div>
+        <cite class="block mt-6 font-sans text-[13px] tracking-[0.1em] uppercase text-gold not-italic pl-4 md:pl-8">— Miguel Ángel de Gregorio</cite>
+      </div>
+
+      <!-- Three Pillars -->
+      <div class="grid md:grid-cols-3 gap-10 md:gap-6 stagger-children">
+        <!-- Terroir -->
+        <div class="reveal group">
+          <div class="img-reveal mb-6 aspect-[4/3] rounded-sm overflow-hidden">
+            <img src="http://www.finca-allende.com/img/imggall/full/1-20141007-141945.8768150.JPG" alt="Terroir de Briones" class="w-full h-full object-cover">
+          </div>
+          <span class="font-sans text-[11px] tracking-[0.15em] uppercase text-gold/60">01</span>
+          <h3 class="font-serif font-light text-[28px] md:text-[32px] text-ivory mt-2">Terroir</h3>
+          <p class="font-sans text-[15px] text-ivory/50 leading-relaxed mt-3">
+            El cerro de Briones, a 80 metros, con suelos únicos que no existen en ningún otro punto de La Rioja. Un lugar que no se puede replicar.
+          </p>
+        </div>
+
+        <!-- Identidad -->
+        <div class="reveal group">
+          <div class="img-reveal mb-6 aspect-[4/3] rounded-sm overflow-hidden">
+            <img src="http://www.finca-allende.com/img/contenidos/web/20141017_124255.jpg" alt="Identidad del vino" class="w-full h-full object-cover">
+          </div>
+          <span class="font-sans text-[11px] tracking-[0.15em] uppercase text-gold/60">02</span>
+          <h3 class="font-serif font-light text-[28px] md:text-[32px] text-ivory mt-2">Identidad</h3>
+          <p class="font-sans text-[15px] text-ivory/50 leading-relaxed mt-3">
+            Cada vino expresa lo que este lugar específico es, no lo que el winemaker quiere que sea. La tierra habla primero.
+          </p>
+        </div>
+
+        <!-- Tiempo -->
+        <div class="reveal group">
+          <div class="img-reveal mb-6 aspect-[4/3] rounded-sm overflow-hidden">
+            <img src="http://www.finca-allende.com/img/contenidos/web/20141017_124232.jpg" alt="Crianza del vino" class="w-full h-full object-cover">
+          </div>
+          <span class="font-sans text-[11px] tracking-[0.15em] uppercase text-gold/60">03</span>
+          <h3 class="font-serif font-light text-[28px] md:text-[32px] text-ivory mt-2">Tiempo</h3>
+          <p class="font-sans text-[15px] text-ivory/50 leading-relaxed mt-3">
+            Crianza paciente, respeto absoluto por el ritmo natural de la uva y la barrica. El vino no se apresura.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HISTORIA ==================== -->
+  <section id="historia" class="bg-ivory py-24 md:py-36">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <!-- Portrait -->
+        <div class="reveal-left">
+          <div class="img-reveal aspect-[3/4] rounded-sm overflow-hidden">
+            <img src="http://www.finca-allende.com/img/contenidos/web/20211109_011809.JPG" alt="Miguel Ángel de Gregorio" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="reveal-right">
+          <span class="font-sans text-[11px] tracking-[0.2em] uppercase text-sage">La historia</span>
+          <h2 class="font-serif font-light text-[36px] md:text-[44px] text-noir leading-tight mt-4">
+            Una historia que empezó mirando al suelo.
+          </h2>
+          <div class="gold-line mt-6 mb-8"></div>
+
+          <div class="space-y-5 font-sans text-[16px] text-noir/60 leading-[1.8]">
+            <p>
+              En 1986, Miguel Ángel de Gregorio llegó a Briones y descubrió lo que los mapas geológicos ya sabían pero nadie había escuchado: este cerro de 80 metros, con sus suelos arcillo-calcáreos y su orientación privilegiada, era un lugar singular en el mundo del vino.
+            </p>
+            <p>
+              No fue un descubrimiento técnico. Fue una revelación.
+            </p>
+            <p>
+              Desde ese momento, el trabajo no fue imponer una visión al terreno, sino escuchar lo que el terreno pedía. Cada vino de Finca Allende es el resultado de casi cuatro décadas de esa conversación: entre un hombre que no para de preguntar y una tierra que no deja de sorprender.
+            </p>
+          </div>
+
+          <!-- Timeline -->
+          <div class="mt-12 space-y-0">
+            <div class="flex items-start gap-6 py-4 border-t border-noir/10">
+              <span class="font-sans text-[13px] font-medium text-gold tracking-wide min-w-[48px]">1986</span>
+              <span class="font-sans text-[14px] text-noir/50">Descubrimiento del terroir de Briones</span>
+            </div>
+            <div class="flex items-start gap-6 py-4 border-t border-noir/10">
+              <span class="font-sans text-[13px] font-medium text-gold tracking-wide min-w-[48px]">1995</span>
+              <span class="font-sans text-[14px] text-noir/50">Primera cosecha de Finca Allende</span>
+            </div>
+            <div class="flex items-start gap-6 py-4 border-t border-noir/10">
+              <span class="font-sans text-[13px] font-medium text-gold tracking-wide min-w-[48px]">2005</span>
+              <span class="font-sans text-[14px] text-noir/50">Reconocimiento internacional consolidado</span>
+            </div>
+            <div class="flex items-start gap-6 py-4 border-t border-noir/10">
+              <span class="font-sans text-[13px] font-medium text-gold tracking-wide min-w-[48px]">2015</span>
+              <span class="font-sans text-[14px] text-noir/50">Referencia incontestable del terroir riojano</span>
+            </div>
+            <div class="flex items-start gap-6 py-4 border-t border-b border-noir/10">
+              <span class="font-sans text-[13px] font-medium text-gold tracking-wide min-w-[48px]">Hoy</span>
+              <span class="font-sans text-[14px] text-noir/50">Casi cuatro décadas de diálogo entre hombre y tierra</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VINOS ==================== -->
+  <section id="vinos" class="bg-noir py-24 md:py-36">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <!-- Header -->
+      <div class="reveal text-center max-w-2xl mx-auto mb-16 md:mb-24">
+        <span class="font-sans text-[11px] tracking-[0.2em] uppercase text-gold/60">La colección</span>
+        <h2 class="font-serif font-light text-[36px] md:text-[48px] text-ivory mt-4">
+          Los vinos
+        </h2>
+        <p class="font-sans text-[15px] text-ivory/40 mt-4 leading-relaxed">
+          Cada botella es la expresión de un lugar concreto, de una añada concreta, de un momento irrepetible.
+        </p>
+      </div>
+
+      <!-- Featured Wine: Finca Allende -->
+      <div class="reveal-scale grid lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-20 md:mb-32 p-6 md:p-10 border border-ivory/5 rounded-sm">
+        <div class="flex items-center justify-center">
+          <img src="http://www.finca-allende.com/img/contenidos/web/20211115_043122.png" alt="Finca Allende" class="max-h-[420px] w-auto object-contain drop-shadow-2xl">
+        </div>
+        <div>
+          <span class="font-sans text-[11px] tracking-[0.15em] uppercase text-gold/60">Vino insignia</span>
+          <h3 class="font-serif font-light text-[32px] md:text-[40px] text-ivory mt-2">Finca Allende</h3>
+          <p class="font-serif italic text-[17px] text-ivory/50 mt-3">La expresión más pura del cerro de Briones.</p>
+          <div class="gold-line mt-6 mb-6"></div>
+
+          <p class="font-sans text-[15px] text-ivory/45 leading-relaxed mb-6">
+            En nariz se abre con una complejidad que construye capas: fruta negra madura, especias sutiles, y un fondo mineral que habla del suelo arcillo-calcáreo a 80 metros de altura. En boca es profundo, sedoso, con una longitud que invita a pausar.
+          </p>
+
+          <!-- Specs -->
+          <div class="grid grid-cols-3 gap-4 mb-8">
+            <div>
+              <span class="font-sans text-[11px] tracking-[0.1em] uppercase text-ivory/30 block mb-1">Uva</span>
+              <span class="font-sans text-[14px] text-ivory/70">Tempranillo 100%</span>
+            </div>
+            <div>
+              <span class="font-sans text-[11px] tracking-[0.1em] uppercase text-ivory/30 block mb-1">Crianza</span>
+              <span class="font-sans text-[14px] text-ivory/70">18 meses</span>
+            </div>
+            <div>
+              <span class="font-sans text-[11px] tracking-[0.1em] uppercase text-ivory/30 block mb-1">Guarda</span>
+              <span class="font-sans text-[14px] text-ivory/70">15+ años</span>
+            </div>
+          </div>
+
+          <!-- Scores -->
+          <div class="flex gap-4 mb-8">
+            <div class="score-badge">
+              <span class="text-[10px] tracking-wider text-gold/60">RP</span>
+              <span class="text-[16px] text-ivory font-medium">94</span>
+            </div>
+            <div class="score-badge">
+              <span class="text-[10px] tracking-wider text-gold/60">JS</span>
+              <span class="text-[16px] text-ivory font-medium">95</span>
+            </div>
+            <div class="score-badge">
+              <span class="text-[10px] tracking-wider text-gold/60">GP</span>
+              <span class="text-[16px] text-ivory font-medium">94</span>
+            </div>
+          </div>
+
+          <a href="#" class="cta-primary" onclick="showToast('Ficha completa en desarrollo'); return false;">
+            Ver ficha completa
+            <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+          </a>
+        </div>
+      </div>
+
+      <!-- Wine Carousel -->
+      <div class="wine-scroll flex gap-6 overflow-x-auto pb-6 snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 md:overflow-visible">
+        <!-- Aurus -->
+        <div class="wine-card snap-start min-w-[280px] md:min-w-0 border border-ivory/5 p-6 rounded-sm flex flex-col">
+          <div class="flex items-center justify-center h-64 mb-6">
+            <img src="http://www.finca-allende.com/img/contenidos/web/20211115_043122.png" alt="Aurus" class="max-h-full w-auto object-contain opacity-80">
+          </div>
+          <span class="font-sans text-[11px] tracking-[0.15em] uppercase text-gold/50">Gran Reserva</span>
+          <h4 class="font-serif font-light text-[24px] text-ivory mt-1">Aurus</h4>
+          <p class="font-sans text-[13px] text-ivory/40 mt-2 flex-1">La máxima expresión. Intensidad, profundidad, persistencia infinita.</p>
+          <div class="flex gap-3 mt-4">
+            <div class="score-badge w-10 h-10">
+              <span class="text-[8px] tracking-wider text-gold/60">RP</span>
+              <span class="text-[13px] text-ivory font-medium">96</span>
+            </div>
+            <div class="score-badge w-10 h-10">
+              <span class="text-[8px] tracking-wider text-gold/60">JS</span>
+              <span class="text-[13px] text-ivory font-medium">97</span>
+            </div>
+          </div>
+          <a href="#" class="cta-text mt-5" onclick="showToast('Ficha completa en desarrollo'); return false;">
+            Descubrir <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+          </a>
+        </div>
+
+        <!-- Calvario -->
+        <div class="wine-card snap-start min-w-[280px] md:min-w-0 border border-ivory/5 p-6 rounded-sm flex flex-col">
+          <div class="flex items-center justify-center h-64 mb-6">
+            <img src="http://www.finca-allende.com/img/contenidos/web/20211115_043122.png" alt="Calvario" class="max-h-full w-auto object-contain opacity-80">
+          </div>
+          <span class="font-sans text-[11px] tracking-[0.15em] uppercase text-gold/50">Finca única</span>
+          <h4 class="font-serif font-light text-[24px] text-ivory mt-1">Calvario</h4>
+          <p class="font-sans text-[13px] text-ivory/40 mt-2 flex-1">De una parcela concreta. El vino que solo existe en un lugar de la tierra.</p>
+          <div class="flex gap-3 mt-4">
+            <div class="score-badge w-10 h-10">
+              <span class="text-[8px] tracking-wider text-gold/60">RP</span>
+              <span class="text-[13px] text-ivory font-medium">95</span>
+            </div>
+            <div class="score-badge w-10 h-10">
+              <span class="text-[8px] tracking-wider text-gold/60">JS</span>
+              <span class="text-[13px] text-ivory font-medium">96</span>
+            </div>
+          </div>
+          <a href="#" class="cta-text mt-5" onclick="showToast('Ficha completa en desarrollo'); return false;">
+            Descubrir <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+          </a>
+        </div>
+
+        <!-- Allende Reserva -->
+        <div class="wine-card snap-start min-w-[280px] md:min-w-0 border border-ivory/5 p-6 rounded-sm flex flex-col">
+          <div class="flex items-center justify-center h-64 mb-6">
+            <img src="http://www.finca-allende.com/img/contenidos/web/20211115_043122.png" alt="Allende Reserva" class="max-h-full w-auto object-contain opacity-80">
+          </div>
+          <span class="font-sans text-[11px] tracking-[0.15em] uppercase text-gold/50">Reserva</span>
+          <h4 class="font-serif font-light text-[24px] text-ivory mt-1">Allende Reserva</h4>
+          <p class="font-sans text-[13px] text-ivory/40 mt-2 flex-1">Elegancia y estructura. La crianza que revela nuevas capas con cada año.</p>
+          <div class="flex gap-3 mt-4">
+            <div class="score-badge w-10 h-10">
+              <span class="text-[8px] tracking-wider text-gold/60">RP</span>
+              <span class="text-[13px] text-ivory font-medium">93</span>
+            </div>
+            <div class="score-badge w-10 h-10">
+              <span class="text-[8px] tracking-wider text-gold/60">GP</span>
+              <span class="text-[13px] text-ivory font-medium">93</span>
+            </div>
+          </div>
+          <a href="#" class="cta-text mt-5" onclick="showToast('Ficha completa en desarrollo'); return false;">
+            Descubrir <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+          </a>
+        </div>
+
+        <!-- Allende Crianza -->
+        <div class="wine-card snap-start min-w-[280px] md:min-w-0 border border-ivory/5 p-6 rounded-sm flex flex-col">
+          <div class="flex items-center justify-center h-64 mb-6">
+            <img src="http://www.finca-allende.com/img/contenidos/web/20211115_043122.png" alt="Allende Crianza" class="max-h-full w-auto object-contain opacity-80">
+          </div>
+          <span class="font-sans text-[11px] tracking-[0.15em] uppercase text-gold/50">Crianza</span>
+          <h4 class="font-serif font-light text-[24px] text-ivory mt-1">Allende Crianza</h4>
+          <p class="font-sans text-[13px] text-ivory/40 mt-2 flex-1">La puerta de entrada al universo Allende. Frescura, fruta, precisión.</p>
+          <div class="flex gap-3 mt-4">
+            <div class="score-badge w-10 h-10">
+              <span class="text-[8px] tracking-wider text-gold/60">RP</span>
+              <span class="text-[13px] text-ivory font-medium">91</span>
+            </div>
+            <div class="score-badge w-10 h-10">
+              <span class="text-[8px] tracking-wider text-gold/60">GP</span>
+              <span class="text-[13px] text-ivory font-medium">91</span>
+            </div>
+          </div>
+          <a href="#" class="cta-text mt-5" onclick="showToast('Ficha completa en desarrollo'); return false;">
+            Descubrir <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TERROIR ==================== -->
+  <section id="terroir" class="relative py-24 md:py-36 overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="http://www.finca-allende.com/img/contenidos/web/20170405_115844.jpg" alt="Vista aérea del terroir" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-noir/75"></div>
+    </div>
+
+    <div class="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10">
+      <div class="max-w-2xl">
+        <div class="reveal">
+          <span class="font-sans text-[11px] tracking-[0.2em] uppercase text-gold/60">El lugar</span>
+          <h2 class="font-serif font-light text-[36px] md:text-[48px] text-ivory mt-4 leading-tight">
+            Este vino no se puede hacer en ningún otro lugar.
+          </h2>
+          <div class="gold-line mt-6 mb-8"></div>
+          <p class="font-sans text-[16px] text-ivory/50 leading-[1.8] mb-10">
+            Briones. 80 metros de altura. Suelos arcillo-calcáreos. Orientación que maximiza la luz del amanecer y protege del calor excesivo. Estas no son características técnicas. Son los motivos por los que cada añada de Finca Allende tiene una personalidad que no se repite fuera de este cerro.
+          </p>
+        </div>
+
+        <!-- Data points -->
+        <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8" style="transition-delay: 200ms;">
+          <div>
+            <span class="font-serif text-[36px] md:text-[44px] font-light text-gold">480<span class="text-[20px]">m</span></span>
+            <span class="block font-sans text-[12px] tracking-[0.1em] uppercase text-ivory/30 mt-2">Altitud</span>
+          </div>
+          <div>
+            <span class="font-serif text-[36px] md:text-[44px] font-light text-gold">13.8<span class="text-[20px]">°C</span></span>
+            <span class="block font-sans text-[12px] tracking-[0.1em] uppercase text-ivory/30 mt-2">Temp. media</span>
+          </div>
+          <div>
+            <span class="font-serif text-[36px] md:text-[44px] font-light text-gold">450<span class="text-[20px]">mm</span></span>
+            <span class="block font-sans text-[12px] tracking-[0.1em] uppercase text-ivory/30 mt-2">Precipitación</span>
+          </div>
+          <div>
+            <span class="font-serif text-[36px] md:text-[44px] font-light text-gold">40<span class="text-[20px]">+</span></span>
+            <span class="block font-sans text-[12px] tracking-[0.1em] uppercase text-ivory/30 mt-2">Años de viñedo</span>
+          </div>
+        </div>
+
+        <!-- Soil detail -->
+        <div class="reveal mt-12 flex items-start gap-4" style="transition-delay: 350ms;">
+          <div class="img-reveal w-20 h-20 rounded-sm overflow-hidden flex-shrink-0">
+            <img src="http://www.finca-allende.com/img/contenidos/web/20141017_124243.jpg" alt="Suelo" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <span class="font-sans text-[12px] tracking-[0.1em] uppercase text-ivory/30 block mb-1">Suelo dominante</span>
+            <span class="font-serif text-[20px] text-ivory/80">Arcillo-calcáreo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VISITAS ==================== -->
+  <section id="visitas" class="bg-ivory py-24 md:py-36">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <!-- Header -->
+      <div class="reveal max-w-3xl mb-16 md:mb-24">
+        <span class="font-sans text-[11px] tracking-[0.2em] uppercase text-sage">Enoturismo</span>
+        <h2 class="font-serif font-light text-[36px] md:text-[48px] text-noir mt-4 leading-tight">
+          Venir a Briones no es hacer una visita.<br>
+          <span class="italic text-noir/60">Es hacer una peregrinación.</span>
+        </h2>
+        <p class="font-sans text-[16px] text-noir/50 leading-relaxed mt-6">
+          Caminar entre las viñas que Miguel Ángel descubrió en 1986. Entender, de pie sobre el cerro, por qué este lugar es diferente. Degustar los vinos en el entorno que los creó.
+        </p>
+      </div>
+
+      <!-- Experience Cards -->
+      <div class="grid md:grid-cols-3 gap-6 stagger-children">
+        <!-- Clásica -->
+        <div class="reveal experience-card border border-noir/10 p-8 md:p-10 rounded-sm flex flex-col">
+          <div class="img-reveal aspect-[16/10] rounded-sm overflow-hidden mb-8">
+            <img src="http://www.finca-allende.com/img/contenidos/web/20171201_031611.jpg" alt="Visita Clásica" class="w-full h-full object-cover">
+          </div>
+          <span class="font-sans text-[11px] tracking-[0.15em] uppercase text-sage">Experiencia</span>
+          <h3 class="font-serif font-light text-[28px] text-noir mt-2">Visita Clásica</h3>
+          <p class="font-sans text-[15px] text-noir/50 leading-relaxed mt-3 flex-1">
+            Recorrido por el viñedo y la bodega seguido de una cata comentada de 4 vinos. La experiencia esencial de Finca Allende.
+          </p>
+          <div class="flex items-center gap-4 mt-6 pt-6 border-t border-noir/10">
+            <span class="font-sans text-[13px] text-noir/40">90 min</span>
+            <span class="w-px h-3 bg-noir/20"></span>
+            <span class="font-sans text-[13px] text-noir/40">4 vinos</span>
+          </div>
+          <a href="#contacto" class="cta-primary mt-6 justify-center text-center">
+            Reservar
+          </a>
+        </div>
+
+        <!-- Privada -->
+        <div class="reveal experience-card border border-gold/30 p-8 md:p-10 rounded-sm flex flex-col relative">
+          <div class="absolute top-0 right-0 bg-gold text-noir font-sans text-[10px] tracking-[0.12em] uppercase px-4 py-2 rounded-bl-sm">Recomendada</div>
+          <div class="img-reveal aspect-[16/10] rounded-sm overflow-hidden mb-8">
+            <img src="http://www.finca-allende.com/img/prensa/web/20250314_012153.jpg" alt="Visita Privada" class="w-full h-full object-cover">
+          </div>
+          <span class="font-sans text-[11px] tracking-[0.15em] uppercase text-gold">Experiencia premium</span>
+          <h3 class="font-serif font-light text-[28px] text-noir mt-2">Visita Privada</h3>
+          <p class="font-sans text-[15px] text-noir/50 leading-relaxed mt-3 flex-1">
+            Experiencia exclusiva con guía dedicado, acceso a zonas reservadas y cata vertical de añadas seleccionadas. Para quien quiere profundizar.
+          </p>
+          <div class="flex items-center gap-4 mt-6 pt-6 border-t border-noir/10">
+            <span class="font-sans text-[13px] text-noir/40">2.5 h</span>
+            <span class="w-px h-3 bg-noir/20"></span>
+            <span class="font-sans text-[13px] text-noir/40">Cata vertical</span>
+          </div>
+          <a href="#contacto" class="cta-primary mt-6 justify-center text-center">
+            Reservar
+          </a>
+        </div>
+
+        <!-- Cena -->
+        <div class="reveal experience-card border border-noir/10 p-8 md:p-10 rounded-sm flex flex-col">
+          <div class="img-reveal aspect-[16/10] rounded-sm overflow-hidden mb-8">
+            <img src="http://www.finca-allende.com/img/contenidos/web/20141017_124220.jpg" alt="Cena en el Terroir" class="w-full h-full object-cover">
+          </div>
+          <span class="font-sans text-[11px] tracking-[0.15em] uppercase text-sage">Experiencia exclusiva</span>
+          <h3 class="font-serif font-light text-[28px] text-noir mt-2">Cena en el Terroir</h3>
+          <p class="font-sans text-[15px] text-noir/50 leading-relaxed mt-3 flex-1">
+            Una cena íntima en el corazón del viñedo, con maridaje diseñado para revelar la conexión entre el plato y el lugar. Disponibilidad limitada.
+          </p>
+          <div class="flex items-center gap-4 mt-6 pt-6 border-t border-noir/10">
+            <span class="font-sans text-[13px] text-noir/40">3 h</span>
+            <span class="w-px h-3 bg-noir/20"></span>
+            <span class="font-sans text-[13px] text-noir/40">Temporal</span>
+          </div>
+          <a href="#contacto" class="cta-secondary mt-6 justify-center text-center border-noir/20 text-noir hover:bg-noir hover:text-ivory" onclick="showToast('Próxima fecha: consulte disponibilidad'); return false;">
+            Consultar fechas
+          </a>
+        </div>
+      </div>
+
+      <!-- Note -->
+      <p class="reveal font-sans text-[13px] text-noir/30 text-center mt-10">
+        Grupos reducidos. Reserva con antelación recomendada.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== PRENSA ==================== -->
+  <section id="prensa" class="bg-warmblack py-24 md:py-36">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <!-- Header -->
+      <div class="reveal text-center max-w-2xl mx-auto mb-16 md:mb-24">
+        <span class="font-sans text-[11px] tracking-[0.2em] uppercase text-gold/60">Reconocimiento</span>
+        <h2 class="font-serif font-light text-[36px] md:text-[48px] text-ivory mt-4">
+          Lo que dicen quienes entienden de vino.
+        </h2>
+      </div>
+
+      <!-- Quotes -->
+      <div class="space-y-16 md:space-y-20 stagger-children">
+        <div class="reveal grid md:grid-cols-[1fr_2fr] gap-8 md:gap-16 items-start">
+          <div class="hidden md:block">
+            <span class="font-sans text-[12px] tracking-[0.15em] uppercase text-ivory/20">Wine Advocate</span>
+          </div>
+          <div class="relative">
+            <span class="quote-mark hidden md:block">"</span>
+            <blockquote class="font-serif italic text-[22px] md:text-[28px] leading-snug text-ivory/80 pl-0 md:pl-8">
+              Finca Allende es uno de los productores más consistentes y subestimados de La Rioja.
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="reveal grid md:grid-cols-[2fr_1fr] gap-8 md:gap-16 items-start">
+          <div class="relative">
+            <span class="quote-mark hidden md:block">"</span>
+            <blockquote class="font-serif italic text-[22px] md:text-[28px] leading-snug text-ivory/80 pl-0 md:pl-8">
+              Miguel Ángel de Gregorio es un artesano del terroir con pocas comparaciones en España.
+            </blockquote>
+          </div>
+          <div class="hidden md:block text-right">
+            <span class="font-sans text-[12px] tracking-[0.15em] uppercase text-ivory/20">Decanter</span>
+          </div>
+        </div>
+
+        <div class="reveal grid md:grid-cols-[1fr_2fr] gap-8 md:gap-16 items-start">
+          <div class="hidden md:block">
+            <span class="font-sans text-[12px] tracking-[0.15em] uppercase text-ivory/20">James Suckling</span>
+          </div>
+          <div class="relative">
+            <span class="quote-mark hidden md:block">"</span>
+            <blockquote class="font-serif italic text-[22px] md:text-[28px] leading-snug text-ivory/80 pl-0 md:pl-8">
+              Un vino que habla de su lugar con una claridad extraordinaria.
+            </blockquote>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo strip -->
+      <div class="reveal mt-20 md:mt-28 pt-12 border-t border-ivory/5">
+        <div class="flex flex-wrap items-center justify-center gap-10 md:gap-16">
+          <span class="font-sans text-[14px] tracking-[0.15em] uppercase text-ivory/15 hover:text-ivory/30 transition-colors duration-500">Wine Advocate</span>
+          <span class="font-sans text-[14px] tracking-[0.15em] uppercase text-ivory/15 hover:text-ivory/30 transition-colors duration-500">Decanter</span>
+          <span class="font-sans text-[14px] tracking-[0.15em] uppercase text-ivory/15 hover:text-ivory/30 transition-colors duration-500">James Suckling</span>
+          <span class="font-sans text-[14px] tracking-[0.15em] uppercase text-ivory/15 hover:text-ivory/30 transition-colors duration-500">Guía Peñín</span>
+          <span class="font-sans text-[14px] tracking-[0.15em] uppercase text-ivory/15 hover:text-ivory/30 transition-colors duration-500">Tim Atkin</span>
+          <span class="font-sans text-[14px] tracking-[0.15em] uppercase text-ivory/15 hover:text-ivory/30 transition-colors duration-500">El Mundo Vino</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALERÍA ==================== -->
+  <section class="bg-noir py-24 md:py-32">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div class="reveal text-center mb-12">
+        <span class="font-sans text-[11px] tracking-[0.2em] uppercase text-gold/60">El lugar</span>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 stagger-children">
+        <div class="reveal img-reveal aspect-square rounded-sm overflow-hidden">
+          <img src="http://www.finca-allende.com/img/imggall/full/1-20141007-141928.5090740.JPG" alt="Bodega" class="w-full h-full object-cover">
+        </div>
+        <div class="reveal img-reveal aspect-square rounded-sm overflow-hidden">
+          <img src="http://www.finca-allende.com/img/imggall/full/1-20141007-141927.7276470.JPG" alt="Paisaje" class="w-full h-full object-cover">
+        </div>
+        <div class="reveal img-reveal aspect-square rounded-sm overflow-hidden">
+          <img src="http://www.finca-allende.com/img/imggall/full/1-20141007-141932.9214100.JPG" alt="Detalle" class="w-full h-full object-cover">
+        </div>
+        <div class="reveal img-reveal aspect-square rounded-sm overflow-hidden">
+          <img src="http://www.finca-allende.com/img/imggall/full/1-20141007-141926.2993380.JPG" alt="Viñedo" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ==================== -->
+  <section id="faq" class="bg-ivory py-24 md:py-36">
+    <div class="max-w-[800px] mx-auto px-6 md:px-10">
+      <div class="reveal text-center mb-16">
+        <span class="font-sans text-[11px] tracking-[0.2em] uppercase text-sage">Información</span>
+        <h2 class="font-serif font-light text-[36px] md:text-[44px] text-noir mt-4">
+          Preguntas frecuentes
+        </h2>
+      </div>
+
+      <div class="reveal space-y-0">
+        <!-- FAQ 1 -->
+        <div class="faq-item border-t border-noir/10">
+          <button class="faq-toggle w-full flex items-center justify-between py-6 text-left group" aria-expanded="false">
+            <span class="font-sans text-[16px] text-noir/80 pr-8 group-hover:text-noir transition-colors">¿Dónde puedo comprar los vinos de Finca Allende?</span>
+            <span class="faq-icon text-gold text-[24px] flex-shrink-0 font-light">+</span>
+          </button>
+          <div class="faq-answer">
+            <p class="font-sans text-[15px] text-noir/50 leading-relaxed pb-6">
+              Nuestros vinos están disponibles en tiendas especializadas y restaurantes de más de 30 países. Si no encuentras tu mercado, contáctanos directamente y te indicaremos el distribuidor más cercano.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item border-t border-noir/10">
+          <button class="faq-toggle w-full flex items-center justify-between py-6 text-left group" aria-expanded="false">
+            <span class="font-sans text-[16px] text-noir/80 pr-8 group-hover:text-noir transition-colors">¿Podéis enviar vino a mi dirección?</span>
+            <span class="faq-icon text-gold text-[24px] flex-shrink-0 font-light">+</span>
+          </button>
+          <div class="faq-answer">
+            <p class="font-sans text-[15px] text-noir/50 leading-relaxed pb-6">
+              Dependiendo de tu ubicación, trabajamos con distribuidores que realizan envíos directos. Contáctanos con tu dirección y te informaremos de las opciones disponibles.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item border-t border-noir/10">
+          <button class="faq-toggle w-full flex items-center justify-between py-6 text-left group" aria-expanded="false">
+            <span class="font-sans text-[16px] text-noir/80 pr-8 group-hover:text-noir transition-colors">¿Cómo puedo visitar la bodega?</span>
+            <span class="faq-icon text-gold text-[24px] flex-shrink-0 font-light">+</span>
+          </button>
+          <div class="faq-answer">
+            <p class="font-sans text-[15px] text-noir/50 leading-relaxed pb-6">
+              Las visitas se realizan previa reserva a través de nuestro formulario o por teléfono. Grupos reducidos, de martes a sábado. Te recomendamos reservar con al menos dos semanas de antelación.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item border-t border-noir/10">
+          <button class="faq-toggle w-full flex items-center justify-between py-6 text-left group" aria-expanded="false">
+            <span class="font-sans text-[16px] text-noir/80 pr-8 group-hover:text-noir transition-colors">¿Cuál es la diferencia entre Allende, Aurus y Calvario?</span>
+            <span class="faq-icon text-gold text-[24px] flex-shrink-0 font-light">+</span>
+          </button>
+          <div class="faq-answer">
+            <p class="font-sans text-[15px] text-noir/50 leading-relaxed pb-6">
+              Allende es la expresión más accesible del terroir — frescura, fruta, equilibrio. Aurus es la Gran Reserva: intensidad, complejidad, guarda prolongada. Calvario proviene de una parcela única dentro de la finca, con suelos particulares que le confieren una personalidad distinta. Son tres caras del mismo lugar.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item border-t border-noir/10">
+          <button class="faq-toggle w-full flex items-center justify-between py-6 text-left group" aria-expanded="false">
+            <span class="font-sans text-[16px] text-noir/80 pr-8 group-hover:text-noir transition-colors">¿Cuánto tiempo puedo guardar un vino de Finca Allende?</span>
+            <span class="faq-icon text-gold text-[24px] flex-shrink-0 font-light">+</span>
+          </button>
+          <div class="faq-answer">
+            <p class="font-sans text-[15px] text-noir/50 leading-relaxed pb-6">
+              Nuestros vinos tienen un potencial de guarda de entre 10 y 20 años dependiendo de la referencia. Consulta la ficha técnica de cada vino para información específica sobre ventanas de consumo óptimas.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="faq-item border-t border-b border-noir/10">
+          <button class="faq-toggle w-full flex items-center justify-between py-6 text-left group" aria-expanded="false">
+            <span class="font-sans text-[16px] text-noir/80 pr-8 group-hover:text-noir transition-colors">¿Ofrecéis catas virtuales o para empresas?</span>
+            <span class="faq-icon text-gold text-[24px] flex-shrink-0 font-light">+</span>
+          </button>
+          <div class="faq-answer">
+            <p class="font-sans text-[15px] text-noir/50 leading-relaxed pb-6">
+              Sí. Diseñamos experiencias adaptadas a grupos y eventos corporativos, tanto presenciales como virtuales. Contáctanos para explorar las posibilidades.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NEWSLETTER ==================== -->
+  <section id="newsletter" class="relative py-24 md:py-32 overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="http://www.finca-allende.com/img/imggall/full/1-20141007-141927.7276470.JPG" alt="Viñedo" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-noir/80"></div>
+    </div>
+
+    <div class="relative z-10 max-w-[600px] mx-auto px-6 md:px-10 text-center">
+      <div class="reveal">
+        <h2 class="font-serif font-light text-[32px] md:text-[40px] text-ivory">
+          Sé el primero en saber.
+        </h2>
+        <p class="font-sans text-[15px] text-ivory/40 mt-4">
+          Nuevas añadas, visitas exclusivas, reflexiones desde el viñedo.
+        </p>
+        <p class="font-sans text-[13px] text-ivory/25 mt-1">
+          Sin spam. Solo lo que importa.
+        </p>
+
+        <form id="newsletter-form" class="mt-8 flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="handleNewsletter(event)">
+          <input
+            type="email"
+            required
+            placeholder="Tu email"
+            class="flex-1 bg-transparent border border-ivory/20 text-ivory font-sans text-[15px] px-5 py-4 rounded-none placeholder:text-ivory/25 focus:outline-none focus:border-gold transition-colors"
+          >
+          <button type="submit" class="cta-primary whitespace-nowrap">
+            Suscribirme
+          </button>
+        </form>
+
+        <p class="font-sans text-[11px] text-ivory/20 mt-4">
+          Al suscribirte, aceptas nuestra política de privacidad. Puedes darte de baja en cualquier momento.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FINAL CTA ==================== -->
+  <section id="contacto" class="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="http://www.finca-allende.com/img/imggall/full/1-20141007-141945.8768150.JPG" alt="Viñedo al atardecer" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-noir via-noir/60 to-noir/40"></div>
+    </div>
+
+    <div class="relative z-10 text-center px-6 md:px-10 max-w-3xl">
+      <div class="reveal">
+        <h2 class="font-serif font-light text-[36px] md:text-[52px] text-ivory leading-tight">
+          El vino espera.<br>
+          <span class="italic text-ivory/60">La tierra no se mueve.</span>
+        </h2>
+        <p class="font-sans text-[16px] text-ivory/40 mt-6">
+          Descubre lo que un terroir irrepetible puede hacer en tu copa.
+        </p>
+
+        <div class="flex flex-wrap gap-4 justify-center mt-10">
+          <a href="#vinos" class="cta-primary">
+            Descubrir los vinos
+            <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+          </a>
+          <a href="#visitas" class="cta-secondary">
+            Reservar una visita
+          </a>
+          <a href="mailto:info@finca-allende.com" class="cta-text py-4">
+            Contactar
+            <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-noir border-t border-ivory/5">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-20">
+      <div class="grid md:grid-cols-[1fr_1fr_1fr_auto] gap-12 md:gap-8">
+        <!-- Brand -->
+        <div>
+          <img src="http://www.finca-allende.com/img/logotipo-allende.png" alt="Finca Allende" class="h-10 mb-6 opacity-80">
+          <p class="font-sans text-[13px] text-ivory/30 leading-relaxed max-w-xs">
+            Briones, Rioja Alta. Desde 1986, un terroir irrepetible da vida a vinos de identidad profunda.
+          </p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="grid grid-cols-2 gap-x-8 gap-y-3">
+          <a href="#filosofia" class="font-sans text-[13px] text-ivory/40 hover:text-gold transition-colors">Filosofía</a>
+          <a href="#vinos" class="font-sans text-[13px] text-ivory/40 hover:text-gold transition-colors">Vinos</a>
+          <a href="#historia" class="font-sans text-[13px] text-ivory/40 hover:text-gold transition-colors">Historia</a>
+          <a href="#terroir" class="font-sans text-[13px] text-ivory/40 hover:text-gold transition-colors">Terroir</a>
+          <a href="#visitas" class="font-sans text-[13px] text-ivory/40 hover:text-gold transition-colors">Visitas</a>
+          <a href="#prensa" class="font-sans text-[13px] text-ivory/40 hover:text-gold transition-colors">Prensa</a>
+          <a href="#faq" class="font-sans text-[13px] text-ivory/40 hover:text-gold transition-colors">FAQ</a>
+          <a href="#contacto" class="font-sans text-[13px] text-ivory/40 hover:text-gold transition-colors">Contacto</a>
+        </div>
+
+        <!-- Contact -->
+        <div class="text-right">
+          <p class="font-sans text-[13px] text-ivory/30 mb-1">Finca Allende S.L.</p>
+          <p class="font-sans text-[13px] text-ivory/30 mb-1">Briones, La Rioja</p>
+          <p class="font-sans text-[13px] text-ivory/30 mb-4">España</p>
+          <a href="tel:+34941601111" class="font-sans text-[13px] text-gold/60 hover:text-gold transition-colors block mb-1">+34 941 601 111</a>
+          <a href="mailto:info@finca-allende.com" class="font-sans text-[13px] text-gold/60 hover:text-gold transition-colors block">info@finca-allende.com</a>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="mt-16 pt-8 border-t border-ivory/5 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="font-sans text-[11px] text-ivory/15">
+          &copy; 2025 Finca Allende. Todos los derechos reservados.
+        </p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="font-sans text-[11px] text-ivory/15 hover:text-ivory/30 transition-colors">Política de privacidad</a>
+          <a href="#" class="font-sans text-[11px] text-ivory/15 hover:text-ivory/30 transition-colors">Cookies</a>
+          <a href="#" class="text-ivory/15 hover:text-gold transition-colors" aria-label="Instagram">
+            <iconify-icon icon="lucide:instagram" width="16"></iconify-icon>
+          </a>
+          <a href="#" class="text-ivory/15 hover:text-gold transition-colors" aria-label="Facebook">
+            <iconify-icon icon="lucide:facebook" width="16"></iconify-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== STICKY MOBILE CTA ==================== -->
+  <div id="sticky-cta" class="fixed bottom-0 left-0 right-0 z-30 bg-noir/95 backdrop-blur-sm border-t border-ivory/10 p-3 md:hidden">
+    <div class="flex gap-3">
+      <a href="#vinos" class="cta-primary flex-1 justify-center text-center py-3 px-4 text-[12px]">
+        Descubrir vinos
+      </a>
+      <a href="#visitas" class="cta-secondary flex-1 justify-center text-center py-3 px-4 text-[12px]">
+        Reservar visita
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== WHATSAPP BUTTON ==================== -->
+  <a
+    href="https://wa.me/34941601111?text=Hola,%20me%20gustaría%20información%20sobre%20Finca%20Allende"
+    target="_blank"
+    rel="noopener"
+    class="fixed bottom-20 md:bottom-8 right-4 z-30 w-14 h-14 bg-green-600/90 hover:bg-green-500 rounded-full flex items-center justify-center shadow-lg transition-colors duration-300"
+    aria-label="WhatsApp"
+  >
+    <iconify-icon icon="lucide:message-circle" width="24" class="text-white"></iconify-icon>
+  </a>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // === PRELOADER ===
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden');
+      }, 1800);
+    });
+
+    // === SCROLL PROGRESS ===
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      document.getElementById('scroll-progress').style.width = progress + '%';
+    });
+
+    // === NAVBAR SCROLL BEHAVIOR ===
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+
+      if (currentScroll > 100) {
+        navbar.style.background = 'rgba(26, 20, 16, 0.9)';
+        navbar.style.backdropFilter = 'blur(12px)';
+        navbar.style.borderBottom = '1px solid rgba(245, 240, 232, 0.05)';
+      } else {
+        navbar.style.background = 'transparent';
+        navbar.style.backdropFilter = 'none';
+        navbar.style.borderBottom = '1px solid transparent';
+      }
+
+      lastScroll = currentScroll;
+    });
+
+    // === MOBILE MENU ===
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    let menuOpen = false;
+
+    menuToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open');
+
+      if (menuOpen) {
+        bar1.style.transform = 'rotate(45deg) translate(4px, 4px)';
+        bar2.style.opacity = '0';
+        bar3.style.transform = 'rotate(-45deg) translate(4px, -4px)';
+        bar3.style.width = '24px';
+        document.body.style.overflow = 'hidden';
+      } else {
+        bar1.style.transform = '';
+        bar2.style.opacity = '1';
+        bar3.style.transform = '';
+        bar3.style.width = '16px';
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.remove('open');
+        bar1.style.transform = '';
+        bar2.style.opacity = '1';
+        bar3.style.transform = '';
+        bar3.style.width = '16px';
+        document.body.style.overflow = '';
+      });
+    });
+
+    // === STICKY MOBILE CTA ===
+    const stickyCta = document.getElementById('sticky-cta');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 600) {
+        stickyCta.classList.add('show');
+      } else {
+        stickyCta.classList.remove('show');
+      }
+    });
+
+    // === SCROLL REVEAL ===
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // === HERO PARALLAX ===
+    const heroBg = document.getElementById('hero-bg');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY < window.innerHeight) {
+        const offset = window.scrollY * 0.3;
+        heroBg.style.transform = `translateY(${offset}px) scale(1.1)`;
+      }
+    });
+
+    // === FAQ ACCORDION ===
+    document.querySelectorAll('.faq-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const item = toggle.closest('.faq-item');
+        const answer = item.querySelector('.faq-answer');
+        const isActive = item.classList.contains('active');
+
+        // Close all
+        document.querySelectorAll('.faq-item').forEach(faq => {
+          faq.classList.remove('active');
+          faq.querySelector('.faq-answer').classList.remove('open');
+          faq.querySelector('.faq-toggle').setAttribute('aria-expanded', 'false');
+        });
+
+        // Open clicked (if wasn't active)
+        if (!isActive) {
+          item.classList.add('active');
+          answer.classList.add('open');
+          toggle.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // === NEWSLETTER FORM ===
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const form = e.target;
+      const email = form.querySelector('input[type="email"]').value;
+      showToast('Gracias por suscribirte. Te mantendremos informado.');
+      form.reset();
+    }
+
+    // === TOAST ===
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    // === SMOOTH SCROLL FOR ANCHOR LINKS ===
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offsetTop = target.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
